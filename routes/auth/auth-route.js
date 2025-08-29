@@ -3,7 +3,7 @@ const router = require('express').Router();
 const {
     register,
     login,
-    logout,
+    logoutUser,
 } = require('../../controllers/auth/auth-controller')
 
 const authMiddleware = require('../../middleware/auth/authMiddleware')
@@ -20,7 +20,7 @@ router.post('/register', register )
 router.post('/login', login)
 
 // LOGOUT
-router.post('/logout', logout)
+router.post('/logout', logoutUser)
 
 router.get('/check-auth', authMiddleware, (req, res) => {
     const user = req.user;

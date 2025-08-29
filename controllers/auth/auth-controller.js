@@ -99,11 +99,13 @@ const login = async (req, res) => {
     }
 }
 
-const logout = (req, res) => {
+const logoutUser = (req, res) => {
+    console.log("hn logout controller me aa raha hai")
   res.clearCookie("token").json({
     success: true,
     message: "Logged out successfully!",
   });
+// res.send("Everything is ok in auth-controller")
 };
 
-module.exports = { register, login, logout }
+module.exports = { register, login, logoutUser }
