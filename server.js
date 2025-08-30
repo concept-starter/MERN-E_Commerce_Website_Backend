@@ -8,6 +8,7 @@ const PORT = process.env.PORT || 5000
 
 const authRouter = require('./routes/auth/auth-route')
 const adminProductsRouter = require("./routes/admin/productsRoute");
+const shopProductsRouter = require("./routes/shop/products-route")
 
 const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || [
   'http://localhost:5173', 
@@ -57,6 +58,9 @@ app.get('/test', (res, req) => {
 
 app.use('/api/auth', authRouter )
 app.use("/api/admin/products", adminProductsRouter);
+
+// shop
+app.use("/api/shop/products", shopProductsRouter);
 
 app.listen(PORT, () => {
     console.log("Connected to server")

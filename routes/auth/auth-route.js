@@ -20,6 +20,7 @@ router.post('/register', register )
 router.post('/login', login)
 
 // LOGOUT
+// router.post('/logout', logoutUser)
 router.post('/logout', logoutUser)
 
 router.get('/check-auth', authMiddleware, (req, res) => {
